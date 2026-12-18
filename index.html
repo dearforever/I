@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Wedding of Aarav & Meera</title>
+<title>The Wedding of Chetan Aneja &amp; Mansi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -257,7 +257,7 @@
         font-size: 1.2rem;
     }
 
-    /* COUPLE SECTION */
+    /* COUPLE SECTION - BESPOKE MONOGRAM ARCH CRESTS */
     .couple-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -275,13 +275,66 @@
         border: 1px solid var(--gold-light);
         border-radius: 200px 200px 0 0;
         margin-bottom: 25px;
+        background: rgba(255, 253, 249, 0.7);
+        box-shadow: 0 20px 45px rgba(62, 54, 46, 0.05);
     }
-    
-    .couple-img-wrapper img {
+
+    .couple-art {
+        position: relative;
         width: 100%;
         aspect-ratio: 3/4;
-        object-fit: cover;
         border-radius: 200px 200px 0 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .couple-art.bride {
+        background: radial-gradient(circle at 50% 35%, #FFFDFB 0%, #F7EAE2 58%, #EEDAC9 100%);
+    }
+
+    .couple-art.groom {
+        background: radial-gradient(circle at 50% 35%, #FFFDFB 0%, #F2EAE0 58%, #E5D6C2 100%);
+    }
+
+    .couple-art svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transition: transform 1s ease;
+    }
+
+    .couple-img-wrapper:hover .couple-art svg {
+        transform: scale(1.03);
+    }
+
+    .monogram-overlay {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 12px;
+    }
+
+    .monogram-letter {
+        font-family: var(--font-script);
+        font-size: clamp(5.2rem, 15vw, 7rem);
+        line-height: 1;
+        color: var(--gold-primary);
+        text-shadow: 0 4px 16px rgba(193, 154, 107, 0.2);
+    }
+
+    .monogram-tag {
+        font-family: var(--font-sans);
+        font-size: 0.62rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--text-light);
+        margin-top: 6px;
     }
 
     /* COUNTDOWN */
@@ -330,6 +383,9 @@
         border: 1px solid rgba(193, 154, 107, 0.2);
         box-shadow: 0 15px 40px rgba(0,0,0,0.03);
         transition: transform 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
     
     .event-card:hover { transform: translateY(-5px); }
@@ -342,32 +398,145 @@
         font-weight: 400;
     }
 
-    /* GALLERY - MASONRY FEEL */
+    /* DECORATIVE ART GALLERY - MASONRY FEEL */
     .gallery-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 20px;
+        gap: 24px;
         margin-top: 50px;
     }
 
     .gallery-item {
-        border-radius: 8px;
+        position: relative;
+        border-radius: 10px;
         overflow: hidden;
         aspect-ratio: 3/4;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.06);
-        transition: transform 0.5s ease;
+        box-shadow: 0 18px 40px rgba(62, 54, 46, 0.08);
+        border: 1px solid rgba(193, 154, 107, 0.28);
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
     }
 
     .gallery-item:nth-child(even) { transform: translateY(30px); }
-    .gallery-item:hover { transform: translateY(-5px) !important; }
+    .gallery-item:hover {
+        transform: translateY(-6px) !important;
+        box-shadow: 0 24px 50px rgba(62, 54, 46, 0.12);
+    }
 
-    .gallery-item img {
+    .gallery-art-card {
+        position: relative;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 28px 22px 32px;
+        text-align: center;
+    }
+
+    .gallery-art-card.theme-blush {
+        background: linear-gradient(165deg, #FFFDF9 0%, #F5E6DC 60%, #EAD6C7 100%);
+        color: var(--text-dark);
+    }
+
+    .gallery-art-card.theme-ivory {
+        background: linear-gradient(165deg, #FFFDF8 0%, #F3ECE0 62%, #E8DCC7 100%);
+        color: var(--text-dark);
+    }
+
+    .gallery-art-card.theme-peach {
+        background: linear-gradient(165deg, #FFFBF7 0%, #F4E0D4 58%, #E7CCB8 100%);
+        color: var(--text-dark);
+    }
+
+    .gallery-art-card.theme-espresso {
+        background: linear-gradient(180deg, #2D2620 0%, #3E362E 58%, #4C4137 100%);
+        color: var(--gold-light);
+    }
+
+    .gallery-art-card svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         transition: transform 1s ease;
     }
-    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item:hover .gallery-art-card svg {
+        transform: scale(1.04);
+    }
+
+    .art-caption {
+        position: relative;
+        z-index: 2;
+        padding-top: 12px;
+    }
+
+    .art-caption .art-eyebrow {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.6rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold-primary);
+        margin-bottom: 6px;
+    }
+
+    .gallery-art-card.theme-espresso .art-eyebrow {
+        color: #DECAA9;
+    }
+
+    .art-caption .art-title {
+        font-family: var(--font-serif);
+        font-size: 1.25rem;
+        font-style: italic;
+        font-weight: 400;
+        line-height: 1.3;
+    }
+
+    .keepsake-center {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 20px;
+    }
+
+    .keepsake-monogram {
+        font-family: var(--font-script);
+        font-size: clamp(3.6rem, 10vw, 4.4rem);
+        color: var(--gold-primary);
+        line-height: 1;
+    }
+
+    .keepsake-line {
+        width: 56px;
+        height: 1px;
+        background: var(--gold-primary);
+        opacity: 0.7;
+    }
+
+    .keepsake-date {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        letter-spacing: 4px;
+        color: var(--text-dark);
+    }
+
+    .flame-glow {
+        animation: gentleGlow 2.8s ease-in-out infinite;
+        transform-origin: center;
+    }
+
+    @keyframes gentleGlow {
+        0%, 100% { opacity: 0.78; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.06); }
+    }
 
     /* ACTION BUTTONS */
     .action-btn {
@@ -483,7 +652,7 @@
         .gallery-item:nth-child(even) { transform: translateY(0); }
         .gallery-item:nth-child(even):hover { transform: translateY(-5px) !important; }
         .divider::before, .divider::after { width: 40px; }
-        .action-btn { padding: 14px 30px; font-size: 0.75rem; width: 100%; box-sizing: border-box; }
+        .action-btn { padding: 14px 30px; font-size: 0.75rem; width: 100%; box-sizing: border-box; margin: 10px 0; }
     }
 </style>
 </head>
@@ -491,7 +660,7 @@
 
     <!-- 1. HERO & ENTRANCE SECTION -->
     <header id="hero">
-        <!-- New Swans Video with #t=0.1 trick to show the first frame -->
+        <!-- Swans Video with #t=0.1 trick to show the first frame -->
         <video id="bg-video" playsinline muted preload="auto">
             <source src="https://www.image2url.com/r2/default/videos/1793033947856-9432e6a1-653f-4ff1-bd42-8c0e6cb6fab1.mp4#t=0.1" type="video/mp4">
         </video>
@@ -500,7 +669,7 @@
 
         <div id="entrance-overlay">
             <div class="enter-subtitle">The Wedding Of</div>
-            <h2 class="enter-title">Aarav & Meera</h2>
+            <h2 class="enter-title">Chetan &amp; Mansi</h2>
             <div style="position: relative; display: flex; justify-content: center; align-items: center;">
                 <div class="ripple"></div>
                 <button class="knock-btn" id="knock-btn">Tap to Begin</button>
@@ -509,7 +678,7 @@
 
         <div id="hero-content">
             <div class="enter-subtitle">Together with their families</div>
-            <h1 class="hero-names">Aarav & Meera</h1>
+            <h1 class="hero-names">Chetan &amp; Mansi</h1>
             <p class="enter-subtitle" style="margin-top: 20px; font-size: 0.75rem; letter-spacing: 4px;">Invite you to celebrate their love</p>
         </div>
         
@@ -528,18 +697,113 @@
             <div class="divider fade-up"><span class="divider-icon">❀</span></div>
             
             <div class="couple-grid">
+                <!-- Bride Monogram Crest -->
                 <div class="couple-card fade-up">
                     <div class="couple-img-wrapper">
-                        <img src="https://i.ibb.co/1HvcqM5/1e55f47d44ca006344257416f13c6bf9.jpg" alt="Meera" loading="lazy">
+                        <div class="couple-art bride" role="img" aria-label="Decorative floral monogram crest for Mansi">
+                            <svg viewBox="0 0 300 400" aria-hidden="true">
+                                <!-- Concentric Arch Frames -->
+                                <path d="M22 385 L22 150 A128 128 0 0 1 278 150 L278 385" fill="none" stroke="#C19A6B" stroke-width="0.9" opacity="0.55"/>
+                                <path d="M32 385 L32 150 A118 118 0 0 1 268 150 L268 385" fill="none" stroke="#C19A6B" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.5"/>
+                                <!-- Top Lotus Crown -->
+                                <g transform="translate(150, 62)" stroke="#C19A6B" fill="rgba(255,253,249,0.75)" stroke-width="0.9">
+                                    <path d="M0 -18 C7 -10 7 2 0 10 C-7 2 -7 -10 0 -18 Z"/>
+                                    <path d="M0 10 C-10 6 -18 -2 -18 -11 C-10 -8 -4 0 0 10 Z"/>
+                                    <path d="M0 10 C10 6 18 -2 18 -11 C10 -8 4 0 0 10 Z"/>
+                                    <path d="M0 10 C-14 10 -24 5 -26 -2 C-17 -3 -8 2 0 10 Z" opacity="0.7"/>
+                                    <path d="M0 10 C14 10 24 5 26 -2 C17 -3 8 2 0 10 Z" opacity="0.7"/>
+                                    <circle cx="0" cy="14" r="2" fill="#C19A6B" stroke="none"/>
+                                </g>
+                                <!-- Side Botanical Accent Lines -->
+                                <path d="M68 112 Q86 96 112 88" fill="none" stroke="#C19A6B" stroke-width="0.7" opacity="0.5"/>
+                                <path d="M232 112 Q214 96 188 88" fill="none" stroke="#C19A6B" stroke-width="0.7" opacity="0.5"/>
+                                <!-- Center Medallion -->
+                                <circle cx="150" cy="204" r="78" fill="rgba(255, 253, 250, 0.55)" stroke="#C19A6B" stroke-width="0.9" opacity="0.75"/>
+                                <circle cx="150" cy="204" r="70" fill="none" stroke="#C19A6B" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.55"/>
+                                <!-- Delicate Sparkles -->
+                                <path d="M150 118 L151.6 122.4 L156 124 L151.6 125.6 L150 130 L148.4 125.6 L144 124 L148.4 122.4 Z" fill="#C19A6B" opacity="0.75"/>
+                                <path d="M68 204 L69.2 207.2 L72.4 208.4 L69.2 209.6 L68 212.8 L66.8 209.6 L63.6 208.4 L66.8 207.2 Z" fill="#C19A6B" opacity="0.55"/>
+                                <path d="M232 204 L233.2 207.2 L236.4 208.4 L233.2 209.6 L232 212.8 L230.8 209.6 L227.6 208.4 L230.8 207.2 Z" fill="#C19A6B" opacity="0.55"/>
+                                <!-- Bottom Laurel Branches -->
+                                <g stroke="#C19A6B" fill="rgba(193,154,107,0.18)" stroke-width="0.85">
+                                    <path d="M150 326 Q116 322 86 298" fill="none"/>
+                                    <path d="M150 326 Q184 322 214 298" fill="none"/>
+                                    <ellipse cx="122" cy="316" rx="10" ry="3.5" transform="rotate(-24 122 316)"/>
+                                    <ellipse cx="102" cy="306" rx="9" ry="3.2" transform="rotate(-38 102 306)"/>
+                                    <ellipse cx="114" cy="328" rx="9" ry="3.2" transform="rotate(14 114 328)"/>
+                                    <ellipse cx="178" cy="316" rx="10" ry="3.5" transform="rotate(24 178 316)"/>
+                                    <ellipse cx="198" cy="306" rx="9" ry="3.2" transform="rotate(38 198 306)"/>
+                                    <ellipse cx="186" cy="328" rx="9" ry="3.2" transform="rotate(-14 186 328)"/>
+                                    <circle cx="150" cy="326" r="3" fill="#C19A6B" stroke="none"/>
+                                </g>
+                                <!-- Tiny Floating Dots -->
+                                <circle cx="96" cy="142" r="1.6" fill="#C19A6B" opacity="0.5"/>
+                                <circle cx="204" cy="142" r="1.6" fill="#C19A6B" opacity="0.5"/>
+                                <circle cx="150" cy="355" r="1.5" fill="#C19A6B" opacity="0.45"/>
+                                <line x1="115" y1="355" x2="142" y2="355" stroke="#C19A6B" stroke-width="0.6" opacity="0.4"/>
+                                <line x1="158" y1="355" x2="185" y2="355" stroke="#C19A6B" stroke-width="0.6" opacity="0.4"/>
+                            </svg>
+                            <div class="monogram-overlay">
+                                <span class="monogram-letter">M</span>
+                                <span class="monogram-tag">Bride</span>
+                            </div>
+                        </div>
                     </div>
-                    <h2 class="section-title" style="font-family: var(--font-script); font-size: 3.5rem; margin: 0;">Meera</h2>
+                    <h2 class="section-title" style="font-family: var(--font-script); font-size: clamp(2.8rem, 7vw, 3.5rem); margin: 0;">Mansi</h2>
                     <p class="subtitle" style="margin-top: 10px;">The Bride</p>
                 </div>
+
+                <!-- Groom Monogram Crest -->
                 <div class="couple-card fade-up" style="transition-delay: 0.2s;">
                     <div class="couple-img-wrapper">
-                        <img src="https://i.ibb.co/rnFsgBQ/b8e21a97f2e275618b3dbc1fb2ed5272.jpg" alt="Aarav" loading="lazy">
+                        <div class="couple-art groom" role="img" aria-label="Decorative floral monogram crest for Chetan Aneja">
+                            <svg viewBox="0 0 300 400" aria-hidden="true">
+                                <!-- Concentric Arch Frames -->
+                                <path d="M22 385 L22 150 A128 128 0 0 1 278 150 L278 385" fill="none" stroke="#C19A6B" stroke-width="0.9" opacity="0.55"/>
+                                <path d="M32 385 L32 150 A118 118 0 0 1 268 150 L268 385" fill="none" stroke="#C19A6B" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.5"/>
+                                <!-- Top Royal Emblem Crest -->
+                                <g transform="translate(150, 62)" stroke="#C19A6B" fill="rgba(255,253,249,0.7)" stroke-width="0.9">
+                                    <path d="M0 -18 L6 -4 L20 -4 L9 5 L0 14 L-9 5 L-20 -4 L-6 -4 Z"/>
+                                    <circle cx="0" cy="0" r="2.2" fill="#C19A6B" stroke="none"/>
+                                    <circle cx="-24" cy="4" r="1.4" fill="#C19A6B" stroke="none" opacity="0.7"/>
+                                    <circle cx="24" cy="4" r="1.4" fill="#C19A6B" stroke="none" opacity="0.7"/>
+                                </g>
+                                <!-- Side Botanical Accent Lines -->
+                                <path d="M68 112 Q86 96 112 88" fill="none" stroke="#C19A6B" stroke-width="0.7" opacity="0.5"/>
+                                <path d="M232 112 Q214 96 188 88" fill="none" stroke="#C19A6B" stroke-width="0.7" opacity="0.5"/>
+                                <!-- Center Medallion -->
+                                <circle cx="150" cy="204" r="78" fill="rgba(255, 253, 250, 0.55)" stroke="#C19A6B" stroke-width="0.9" opacity="0.75"/>
+                                <circle cx="150" cy="204" r="70" fill="none" stroke="#C19A6B" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.55"/>
+                                <!-- Delicate Sparkles -->
+                                <path d="M150 118 L151.6 122.4 L156 124 L151.6 125.6 L150 130 L148.4 125.6 L144 124 L148.4 122.4 Z" fill="#C19A6B" opacity="0.75"/>
+                                <path d="M68 204 L69.2 207.2 L72.4 208.4 L69.2 209.6 L68 212.8 L66.8 209.6 L63.6 208.4 L66.8 207.2 Z" fill="#C19A6B" opacity="0.55"/>
+                                <path d="M232 204 L233.2 207.2 L236.4 208.4 L233.2 209.6 L232 212.8 L230.8 209.6 L227.6 208.4 L230.8 207.2 Z" fill="#C19A6B" opacity="0.55"/>
+                                <!-- Bottom Laurel Branches -->
+                                <g stroke="#C19A6B" fill="rgba(193,154,107,0.18)" stroke-width="0.85">
+                                    <path d="M150 326 Q116 322 86 298" fill="none"/>
+                                    <path d="M150 326 Q184 322 214 298" fill="none"/>
+                                    <ellipse cx="122" cy="316" rx="10" ry="3.5" transform="rotate(-24 122 316)"/>
+                                    <ellipse cx="102" cy="306" rx="9" ry="3.2" transform="rotate(-38 102 306)"/>
+                                    <ellipse cx="114" cy="328" rx="9" ry="3.2" transform="rotate(14 114 328)"/>
+                                    <ellipse cx="178" cy="316" rx="10" ry="3.5" transform="rotate(24 178 316)"/>
+                                    <ellipse cx="198" cy="306" rx="9" ry="3.2" transform="rotate(38 198 306)"/>
+                                    <ellipse cx="186" cy="328" rx="9" ry="3.2" transform="rotate(-14 186 328)"/>
+                                    <circle cx="150" cy="326" r="3" fill="#C19A6B" stroke="none"/>
+                                </g>
+                                <!-- Tiny Floating Dots -->
+                                <circle cx="96" cy="142" r="1.6" fill="#C19A6B" opacity="0.5"/>
+                                <circle cx="204" cy="142" r="1.6" fill="#C19A6B" opacity="0.5"/>
+                                <circle cx="150" cy="355" r="1.5" fill="#C19A6B" opacity="0.45"/>
+                                <line x1="115" y1="355" x2="142" y2="355" stroke="#C19A6B" stroke-width="0.6" opacity="0.4"/>
+                                <line x1="158" y1="355" x2="185" y2="355" stroke="#C19A6B" stroke-width="0.6" opacity="0.4"/>
+                            </svg>
+                            <div class="monogram-overlay">
+                                <span class="monogram-letter">C</span>
+                                <span class="monogram-tag">Groom</span>
+                            </div>
+                        </div>
                     </div>
-                    <h2 class="section-title" style="font-family: var(--font-script); font-size: 3.5rem; margin: 0;">Aarav</h2>
+                    <h2 class="section-title" style="font-family: var(--font-script); font-size: clamp(2.8rem, 7vw, 3.5rem); margin: 0;">Chetan Aneja</h2>
                     <p class="subtitle" style="margin-top: 10px;">The Groom</p>
                 </div>
             </div>
@@ -569,31 +833,26 @@
 
             <div class="event-container">
                 <div class="event-card fade-up">
-                    <div class="subtitle">25th January 2027</div>
-                    <h3>Haldi & Mehendi</h3>
-                    <p class="body-text" style="font-size: 0.95rem; margin-bottom: 15px;">The Royal Courtyard<br>10:00 AM Onwards</p>
-                    <p class="subtitle" style="font-size: 0.7rem;">Dress Code: Vibrant Yellows & Pastels</p>
+                    <div class="subtitle">28th January 2027</div>
+                    <h3>Haldi</h3>
                 </div>
                 
                 <div class="event-card fade-up" style="transition-delay: 0.15s;">
-                    <div class="subtitle">26th January 2027</div>
-                    <h3>Sangeet Night</h3>
-                    <p class="body-text" style="font-size: 0.95rem; margin-bottom: 15px;">The Grand Ballroom<br>7:00 PM</p>
-                    <p class="subtitle" style="font-size: 0.7rem;">Dress Code: Glamorous Indo-Western</p>
+                    <div class="subtitle">29th January 2027</div>
+                    <h3>Sangeet</h3>
                 </div>
                 
                 <div class="event-card fade-up" style="background-color: var(--text-dark); color: var(--bg-color); transition-delay: 0.3s;">
-                    <div class="subtitle" style="color: var(--gold-light);">27th January 2027</div>
+                    <div class="subtitle" style="color: var(--gold-light);">30th January 2027</div>
                     <h3 style="color: var(--gold-light);">The Wedding</h3>
-                    <p class="body-text" style="font-size: 0.95rem; margin-bottom: 15px; color: #eee;">Lakeside Garden<br>4:00 PM</p>
-                    <p class="subtitle" style="font-size: 0.7rem; color: var(--gold-light);">Dress Code: Elegant Traditional</p>
+                    <p class="body-text" style="font-size: 0.95rem; margin-bottom: 10px; color: #eee;">Collection O by OYO WHITE STONE RESIDENCY<br>Basti Nau, Adarsh Nagar, Jalandhar</p>
+                    <p class="subtitle" style="font-size: 0.75rem; color: var(--gold-light); margin-bottom: 0;">8:00 PM</p>
                 </div>
                 
                 <div class="event-card fade-up" style="transition-delay: 0.45s;">
-                    <div class="subtitle">28th January 2027</div>
-                    <h3>Reception Gala</h3>
-                    <p class="body-text" style="font-size: 0.95rem; margin-bottom: 15px;">Crystal Banquet<br>8:00 PM</p>
-                    <p class="subtitle" style="font-size: 0.7rem;">Dress Code: Black Tie / Formal</p>
+                    <div class="subtitle">1st February 2027</div>
+                    <h3>Reception</h3>
+                    <p class="body-text" style="font-size: 0.95rem; margin-bottom: 0;">Grand Heritage Resort</p>
                 </div>
             </div>
             
@@ -609,15 +868,16 @@
                 <h2 class="section-title fade-up">The Venue</h2>
                 <div class="divider fade-up"><span class="divider-icon">✤</span></div>
                 
-                <p class="body-text fade-up" style="font-weight: 500; color: var(--text-dark); font-size: 1.2rem;">
-                    The Heritage Lake Resort
+                <p class="body-text fade-up" style="font-weight: 500; color: var(--text-dark); font-size: 1.2rem; margin-bottom: 15px;">
+                    Collection O by OYO WHITE STONE RESIDENCY
                 </p>
                 <p class="body-text fade-up" style="margin-bottom: 40px;">
-                    123 Serenity Boulevard, Royal District<br>Udaipur, Rajasthan
+                    Backside Inder Prasth Hotel, Sports Market, opposite J.J. Jonex Showroom,<br>
+                    Basti Nau, Adarsh Nagar, Jalandhar, Punjab 144008, India
                 </p>
                 
                 <!-- Minimalist Map Illustration -->
-                <svg viewBox="0 0 400 200" class="fade-up" style="width:100%;max-width:500px;margin:0 auto 30px;display:block;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.05);" role="img">
+                <svg viewBox="0 0 400 200" class="fade-up" style="width:100%;max-width:500px;margin:0 auto 30px;display:block;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.05);" role="img" aria-label="Venue location map illustration">
                     <rect width="400" height="200" fill="#fff" rx="12"/>
                     <path d="M0 130 Q100 80 200 120 T400 90" stroke="var(--gold-primary)" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
                     <path d="M100 0 Q150 100 120 200" stroke="var(--gold-light)" stroke-width="12" fill="none" opacity="0.3"/>
@@ -625,23 +885,269 @@
                     <circle cx="200" cy="60" r="6" fill="#fff"/>
                 </svg>
                 
-                <a href="#" class="action-btn fade-up">Get Directions</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Collection+O+by+OYO+WHITE+STONE+RESIDENCY%2C+Backside+Inder+Prasth+Hotel%2C+Sports+Market%2C+opposite+J.J.+Jonex+Showroom%2C+Basti+Nau%2C+Adarsh+Nagar%2C+Jalandhar%2C+Punjab+144008%2C+India" target="_blank" rel="noopener noreferrer" class="action-btn fade-up">Get Directions</a>
+
+                <p class="body-text fade-up" style="margin-top: 25px; margin-bottom: 0; font-size: 0.9rem;">
+                    Reception Venue (1st February 2027): <strong style="color: var(--text-dark); font-weight: 500;">Grand Heritage Resort</strong>
+                </p>
             </div>
         </section>
 
-        <!-- GALLERY -->
+        <!-- DECORATIVE ART SHOWCASE (Replaces Stock Couple Gallery) -->
         <section class="section">
-            <div class="subtitle fade-up">Captured Moments</div>
-            <h2 class="section-title fade-up">Our Gallery</h2>
+            <div class="subtitle fade-up">Sacred Promises</div>
+            <h2 class="section-title fade-up">A Celebration of Love</h2>
             <div class="divider fade-up"><span class="divider-icon">♡</span></div>
             
             <div class="gallery-grid">
-                <div class="gallery-item fade-up"><img src="https://i.ibb.co/Jwk1z4F8/e6c3b3990e5ca0b21833ce8ba4394e87.jpg" alt="Gallery 1" loading="lazy"></div>
-                <div class="gallery-item fade-up"><img src="https://i.ibb.co/1G2vbbW2/94d3fb69c9491d89d3975d3537bd58c8.jpg" alt="Gallery 2" loading="lazy"></div>
-                <div class="gallery-item fade-up"><img src="https://i.ibb.co/C3RS3dZb/85ad6f36433bd6c2e03174a3de6e927c.jpg" alt="Gallery 3" loading="lazy"></div>
-                <div class="gallery-item fade-up"><img src="https://i.ibb.co/XkzR4nDp/75485c40c639fd251d18267db9fee203.jpg" alt="Gallery 4" loading="lazy"></div>
-                <div class="gallery-item fade-up"><img src="https://i.ibb.co/rnFsgBQ/b8e21a97f2e275618b3dbc1fb2ed5272.jpg" alt="Gallery 5" loading="lazy"></div>
-                <div class="gallery-item fade-up"><img src="https://i.ibb.co/1HvcqM5/1e55f47d44ca006344257416f13c6bf9.jpg" alt="Gallery 6" loading="lazy"></div>
+                <!-- Card 1: Two Swans Heart & Water Ripples -->
+                <div class="gallery-item fade-up">
+                    <div class="gallery-art-card theme-blush" role="img" aria-label="Golden illustration of two swans forming a heart">
+                        <svg viewBox="0 0 300 400" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="swanGlow" cx="50%" cy="44%" r="36%">
+                                    <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.95"/>
+                                    <stop offset="100%" stop-color="#FFFDF9" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect x="14" y="14" width="272" height="372" rx="6" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.5"/>
+                            <circle cx="150" cy="178" r="102" fill="url(#swanGlow)"/>
+                            <!-- Fine Heart Halo -->
+                            <path d="M150 156 C132 126 98 134 98 164 C98 194 128 214 150 232 C172 214 202 194 202 164 C202 134 168 126 150 156 Z" fill="none" stroke="#C19A6B" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55"/>
+                            <!-- Left & Right Mirrored Swans -->
+                            <g transform="translate(0, 12)">
+                                <path d="M148 156 C144 132 126 112 104 116 C82 120 72 146 84 176 C92 196 72 204 54 214 C46 220 42 228 48 232 L138 238 C144 232 144 222 136 212 C122 194 102 178 100 156 C98 140 112 128 124 132 C136 136 142 146 146 160 Z" fill="#FFFDF9" stroke="#C19A6B" stroke-width="1.2"/>
+                                <path d="M62 216 Q86 210 106 222 M76 224 Q98 220 116 228" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.65"/>
+                                <path d="M152 156 C156 132 174 112 196 116 C218 120 228 146 216 176 C208 196 228 204 246 214 C254 220 258 228 252 232 L162 238 C156 232 156 222 164 212 C178 194 198 178 200 156 C202 140 188 128 176 132 C164 136 158 146 154 160 Z" fill="#FFFDF9" stroke="#C19A6B" stroke-width="1.2"/>
+                                <path d="M238 216 Q214 210 194 222 M224 224 Q202 220 184 228" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.65"/>
+                                <!-- Water Ripples -->
+                                <ellipse cx="150" cy="244" rx="112" ry="10" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.5"/>
+                                <ellipse cx="150" cy="244" rx="76" ry="6" fill="none" stroke="#C19A6B" stroke-width="0.6" stroke-dasharray="4 5" opacity="0.45"/>
+                                <path d="M98 262 Q150 268 202 262" fill="none" stroke="#C19A6B" stroke-width="0.7" opacity="0.4"/>
+                            </g>
+                            <!-- Sparkles -->
+                            <path d="M150 174 L152 179.5 L157.5 181.5 L152 183.5 L150 189 L148 183.5 L142.5 181.5 L148 179.5 Z" fill="#C19A6B" opacity="0.85"/>
+                            <circle cx="150" cy="96" r="2" fill="#C19A6B" opacity="0.5"/>
+                            <line x1="115" y1="304" x2="185" y2="304" stroke="#C19A6B" stroke-width="0.7" opacity="0.55"/>
+                        </svg>
+                        <div class="art-caption">
+                            <span class="art-eyebrow">Together</span>
+                            <span class="art-title">Two Souls, One Rhythm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Layered Golden Lotus Mandala -->
+                <div class="gallery-item fade-up" style="transition-delay: 0.1s;">
+                    <div class="gallery-art-card theme-peach" role="img" aria-label="Golden sacred lotus mandala illustration">
+                        <svg viewBox="0 0 300 400" aria-hidden="true">
+                            <rect x="14" y="14" width="272" height="372" rx="6" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.5"/>
+                            <g transform="translate(150, 172)">
+                                <circle cx="0" cy="0" r="102" fill="none" stroke="#C19A6B" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.6"/>
+                                <circle cx="0" cy="0" r="92" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.5"/>
+                                <!-- Outer 8 Lotus Petals -->
+                                <g fill="rgba(255,253,249,0.5)" stroke="#C19A6B" stroke-width="1">
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z"/>
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z" transform="rotate(45)"/>
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z" transform="rotate(90)"/>
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z" transform="rotate(135)"/>
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z" transform="rotate(180)"/>
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z" transform="rotate(225)"/>
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z" transform="rotate(270)"/>
+                                    <path d="M0 -88 Q20 -44 0 0 Q-20 -44 0 -88 Z" transform="rotate(315)"/>
+                                </g>
+                                <!-- Inner 8 Petals Offset -->
+                                <g fill="rgba(232,220,196,0.58)" stroke="#C19A6B" stroke-width="0.9">
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(22.5)"/>
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(67.5)"/>
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(112.5)"/>
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(157.5)"/>
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(202.5)"/>
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(247.5)"/>
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(292.5)"/>
+                                    <path d="M0 -64 Q16 -32 0 0 Q-16 -32 0 -64 Z" transform="rotate(337.5)"/>
+                                </g>
+                                <!-- Center Ring -->
+                                <circle cx="0" cy="0" r="26" fill="#FFFDF9" stroke="#C19A6B" stroke-width="1"/>
+                                <circle cx="0" cy="0" r="18" fill="none" stroke="#C19A6B" stroke-width="0.7" stroke-dasharray="2 3"/>
+                                <path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z" fill="#C19A6B"/>
+                            </g>
+                            <line x1="150" y1="274" x2="150" y2="296" stroke="#C19A6B" stroke-width="0.8" opacity="0.55"/>
+                            <circle cx="150" cy="300" r="2.2" fill="#C19A6B" opacity="0.7"/>
+                        </svg>
+                        <div class="art-caption">
+                            <span class="art-eyebrow">Auspicious</span>
+                            <span class="art-title">Blessings &amp; Prosperity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Intertwined Gold Rings & Laurel Wreath -->
+                <div class="gallery-item fade-up" style="transition-delay: 0.2s;">
+                    <div class="gallery-art-card theme-ivory" role="img" aria-label="Intertwined gold wedding rings framed in a laurel wreath">
+                        <svg viewBox="0 0 300 400" aria-hidden="true">
+                            <rect x="14" y="14" width="272" height="372" rx="6" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.5"/>
+                            <!-- Wreath Curves -->
+                            <g stroke="#C19A6B" fill="rgba(193,154,107,0.18)" stroke-width="0.85">
+                                <path d="M138 258 C78 250 56 184 72 132 C84 96 112 78 136 74" fill="none"/>
+                                <path d="M162 258 C222 250 244 184 228 132 C216 96 188 78 164 74" fill="none"/>
+                                <!-- Left Leaves -->
+                                <ellipse cx="92" cy="236" rx="10" ry="3.5" transform="rotate(32 92 236)"/>
+                                <ellipse cx="70" cy="202" rx="10" ry="3.5" transform="rotate(64 70 202)"/>
+                                <ellipse cx="64" cy="162" rx="10" ry="3.5" transform="rotate(94 64 162)"/>
+                                <ellipse cx="78" cy="120" rx="10" ry="3.5" transform="rotate(124 78 120)"/>
+                                <ellipse cx="106" cy="88" rx="9" ry="3.2" transform="rotate(148 106 88)"/>
+                                <!-- Right Leaves -->
+                                <ellipse cx="208" cy="236" rx="10" ry="3.5" transform="rotate(-32 208 236)"/>
+                                <ellipse cx="230" cy="202" rx="10" ry="3.5" transform="rotate(-64 230 202)"/>
+                                <ellipse cx="236" cy="162" rx="10" ry="3.5" transform="rotate(-94 236 162)"/>
+                                <ellipse cx="222" cy="120" rx="10" ry="3.5" transform="rotate(-124 222 120)"/>
+                                <ellipse cx="194" cy="88" rx="9" ry="3.2" transform="rotate(-148 194 88)"/>
+                                <circle cx="150" cy="259" r="2.5" fill="#C19A6B" stroke="none"/>
+                            </g>
+                            <!-- Intertwined Wedding Bands -->
+                            <circle cx="132" cy="172" r="34" fill="none" stroke="#C19A6B" stroke-width="5"/>
+                            <circle cx="132" cy="172" r="34" fill="none" stroke="#FFFDF8" stroke-width="1" opacity="0.65"/>
+                            <circle cx="168" cy="172" r="34" fill="none" stroke="#AE8553" stroke-width="5"/>
+                            <circle cx="168" cy="172" r="34" fill="none" stroke="#FFFDF8" stroke-width="1" opacity="0.5"/>
+                            <!-- Over-weave Arc of Left Ring -->
+                            <path d="M 140.8 139.2 A 34 34 0 0 1 158.0 150.1" fill="none" stroke="#C19A6B" stroke-width="5"/>
+                            <path d="M 140.8 139.2 A 34 34 0 0 1 158.0 150.1" fill="none" stroke="#FFFDF8" stroke-width="1" opacity="0.65"/>
+                            <!-- Solitaire Sparkle Above -->
+                            <polygon points="150,114 157,122 150,130 143,122" fill="#FFFDF9" stroke="#C19A6B" stroke-width="1"/>
+                            <path d="M150 96 L151.6 101.4 L157 103 L151.6 104.6 L150 110 L148.4 104.6 L143 103 L148.4 101.4 Z" fill="#C19A6B"/>
+                            <line x1="115" y1="304" x2="185" y2="304" stroke="#C19A6B" stroke-width="0.7" opacity="0.55"/>
+                        </svg>
+                        <div class="art-caption">
+                            <span class="art-eyebrow">Promise</span>
+                            <span class="art-title">Forever Begins</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Dark Espresso Contrast - Glowing Evening Lanterns -->
+                <div class="gallery-item fade-up" style="transition-delay: 0.3s;">
+                    <div class="gallery-art-card theme-espresso" role="img" aria-label="Glowing golden lanterns against a warm dark evening sky">
+                        <svg viewBox="0 0 300 400" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="lanternGlowC" cx="50%" cy="48%" r="24%">
+                                    <stop offset="0%" stop-color="#FFE7AE" stop-opacity="0.62"/>
+                                    <stop offset="100%" stop-color="#FFE7AE" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect x="14" y="14" width="272" height="372" rx="6" fill="none" stroke="#E8DCC4" stroke-width="0.75" opacity="0.4"/>
+                            <!-- Soft Fairy Light Garlands -->
+                            <path d="M14 48 Q84 92 150 56 Q216 92 286 48" fill="none" stroke="#E8DCC4" stroke-width="0.6" opacity="0.45"/>
+                            <circle cx="54" cy="68" r="2.2" fill="#F8DF9B" opacity="0.85"/>
+                            <circle cx="96" cy="76" r="1.8" fill="#F8DF9B" opacity="0.7"/>
+                            <circle cx="204" cy="76" r="1.8" fill="#F8DF9B" opacity="0.7"/>
+                            <circle cx="246" cy="68" r="2.2" fill="#F8DF9B" opacity="0.85"/>
+                            <!-- Center Halo Glow -->
+                            <circle cx="150" cy="184" r="76" fill="url(#lanternGlowC)" class="flame-glow"/>
+                            <!-- Left Hanging Lantern -->
+                            <g transform="translate(82, 0)" stroke="#E8DCC4" fill="none" stroke-width="0.9" opacity="0.85">
+                                <line x1="0" y1="74" x2="0" y2="124"/>
+                                <path d="M-12 134 L0 124 L12 134 L12 162 L0 172 L-12 162 Z"/>
+                                <path d="M0 142 C4 148 4 156 0 158 C-4 156 -4 148 0 142 Z" fill="#F9DC97" stroke="none"/>
+                                <line x1="0" y1="172" x2="0" y2="184"/>
+                                <circle cx="0" cy="186" r="2" fill="#E8DCC4" stroke="none"/>
+                            </g>
+                            <!-- Right Hanging Lantern -->
+                            <g transform="translate(218, 0)" stroke="#E8DCC4" fill="none" stroke-width="0.9" opacity="0.85">
+                                <line x1="0" y1="74" x2="0" y2="124"/>
+                                <path d="M-12 134 L0 124 L12 134 L12 162 L0 172 L-12 162 Z"/>
+                                <path d="M0 142 C4 148 4 156 0 158 C-4 156 -4 148 0 142 Z" fill="#F9DC97" stroke="none"/>
+                                <line x1="0" y1="172" x2="0" y2="184"/>
+                                <circle cx="0" cy="186" r="2" fill="#E8DCC4" stroke="none"/>
+                            </g>
+                            <!-- Center Hero Lantern -->
+                            <g transform="translate(150, 0)" stroke="#E8DCC4" fill="none" stroke-width="1.2">
+                                <line x1="0" y1="56" x2="0" y2="140"/>
+                                <path d="M-10 148 Q0 132 10 148" fill="rgba(232,220,196,0.2)"/>
+                                <path d="M-24 162 L0 144 L24 162 L24 206 L0 226 L-24 206 Z" fill="rgba(255,232,175,0.08)"/>
+                                <path d="M-12 162 L0 144 L12 162 L12 206 L0 226 L-12 206 Z" opacity="0.65"/>
+                                <path d="M0 168 C7 179 7 194 0 198 C-7 194 -7 179 0 168 Z" fill="#FDE09C" stroke="none" class="flame-glow"/>
+                                <line x1="0" y1="226" x2="0" y2="248"/>
+                                <circle cx="0" cy="251" r="3" fill="#E8DCC4" stroke="none"/>
+                            </g>
+                            <!-- Subtle Evening Bokeh -->
+                            <circle cx="52" cy="236" r="1.5" fill="#F8DF9B" opacity="0.5"/>
+                            <circle cx="248" cy="242" r="2" fill="#F8DF9B" opacity="0.4"/>
+                            <circle cx="116" cy="256" r="1.4" fill="#F8DF9B" opacity="0.45"/>
+                            <circle cx="188" cy="112" r="1.5" fill="#F8DF9B" opacity="0.55"/>
+                            <line x1="115" y1="304" x2="185" y2="304" stroke="#E8DCC4" stroke-width="0.7" opacity="0.45"/>
+                        </svg>
+                        <div class="art-caption">
+                            <span class="art-eyebrow">Evening</span>
+                            <span class="art-title">Light, Warmth &amp; Joy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Royal Scalloped Arch & Crescent Moon -->
+                <div class="gallery-item fade-up" style="transition-delay: 0.4s;">
+                    <div class="gallery-art-card theme-blush" role="img" aria-label="Ornate Mughal arch framing a crescent moon and stars">
+                        <svg viewBox="0 0 300 400" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="archSky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#E7D4C3"/>
+                                    <stop offset="100%" stop-color="#F7EAE0"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="14" y="14" width="272" height="372" rx="6" fill="none" stroke="#C19A6B" stroke-width="0.8" opacity="0.5"/>
+                            <!-- Outer Arch Silhouette -->
+                            <path d="M58 274 L58 148 Q58 92 108 78 Q138 70 150 52 Q162 70 192 78 Q242 92 242 148 L242 274 Z" fill="url(#archSky)" stroke="#C19A6B" stroke-width="1.2"/>
+                            <path d="M68 266 L68 150 Q68 100 112 87 Q138 79 150 64 Q162 79 188 87 Q232 100 232 150 L232 266 Z" fill="none" stroke="#C19A6B" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.75"/>
+                            <!-- Crescent Moon -->
+                            <path d="M162 118 A28 28 0 1 0 176 160 A22 22 0 1 1 162 118 Z" fill="#FFFDF9" stroke="#C19A6B" stroke-width="0.9"/>
+                            <!-- Stars -->
+                            <path d="M108 134 L109.5 138.5 L114 140 L109.5 141.5 L108 146 L106.5 141.5 L102 140 L106.5 138.5 Z" fill="#FFFDF9" stroke="#C19A6B" stroke-width="0.6"/>
+                            <path d="M198 118 L199.2 121.6 L202.8 122.8 L199.2 124 L198 127.6 L196.8 124 L193.2 122.8 L196.8 121.6 Z" fill="#FFFDF9" stroke="#C19A6B" stroke-width="0.6"/>
+                            <circle cx="192" cy="176" r="2" fill="#FFFDF9"/>
+                            <circle cx="102" cy="186" r="1.8" fill="#FFFDF9"/>
+                            <circle cx="132" cy="108" r="1.5" fill="#FFFDF9"/>
+                            <!-- Soft Layered Horizon -->
+                            <path d="M58 238 Q106 218 150 236 Q194 252 242 232 L242 274 L58 274 Z" fill="#FFFDF9" opacity="0.55"/>
+                            <path d="M58 256 Q116 242 162 256 Q204 268 242 252 L242 274 L58 274 Z" fill="#EBD5C4" opacity="0.55"/>
+                            <line x1="115" y1="304" x2="185" y2="304" stroke="#C19A6B" stroke-width="0.7" opacity="0.55"/>
+                        </svg>
+                        <div class="art-caption">
+                            <span class="art-eyebrow">Destiny</span>
+                            <span class="art-title">Written in the Stars</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Luxury Stationery Keepsake Crest -->
+                <div class="gallery-item fade-up" style="transition-delay: 0.5s;">
+                    <div class="gallery-art-card theme-ivory" role="img" aria-label="Save the date keepsake crest for Chetan and Mansi, 30 January 2027, Jalandhar">
+                        <svg viewBox="0 0 300 400" aria-hidden="true">
+                            <rect x="14" y="14" width="272" height="372" rx="6" fill="none" stroke="#C19A6B" stroke-width="1" opacity="0.65"/>
+                            <rect x="22" y="22" width="256" height="356" rx="4" fill="none" stroke="#C19A6B" stroke-width="0.6" stroke-dasharray="3 4" opacity="0.55"/>
+                            <!-- Corner Diamonds -->
+                            <polygon points="22,22 28,28 22,34 16,28" fill="#FAF7F2" stroke="#C19A6B" stroke-width="0.8"/>
+                            <polygon points="278,22 284,28 278,34 272,28" fill="#FAF7F2" stroke="#C19A6B" stroke-width="0.8"/>
+                            <polygon points="22,366 28,372 22,378 16,372" fill="#FAF7F2" stroke="#C19A6B" stroke-width="0.8"/>
+                            <polygon points="278,366 284,372 278,378 272,372" fill="#FAF7F2" stroke="#C19A6B" stroke-width="0.8"/>
+                            <!-- Top & Bottom Botanicals -->
+                            <g stroke="#C19A6B" fill="rgba(193,154,107,0.18)" stroke-width="0.85">
+                                <path d="M150 92 Q128 84 112 96" fill="none"/>
+                                <path d="M150 92 Q172 84 188 96" fill="none"/>
+                                <circle cx="150" cy="92" r="2.6" fill="#C19A6B" stroke="none"/>
+                                <path d="M150 308 Q128 316 112 304" fill="none"/>
+                                <path d="M150 308 Q172 316 188 304" fill="none"/>
+                                <circle cx="150" cy="308" r="2.6" fill="#C19A6B" stroke="none"/>
+                            </g>
+                        </svg>
+                        <div class="keepsake-center">
+                            <span class="art-eyebrow" style="font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase; color: var(--text-light);">Save the Date</span>
+                            <div class="keepsake-monogram">C &amp; M</div>
+                            <div class="keepsake-line"></div>
+                            <div class="keepsake-date">30 · 01 · 2027</div>
+                            <span style="font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-primary);">Jalandhar</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -649,11 +1155,11 @@
         <section class="section bg-alt" style="padding-bottom: 120px;" id="rsvp-section">
             <div style="max-width: 1000px; margin: 0 auto;">
                 <h2 class="section-title fade-up">RSVP</h2>
-                <p class="body-text fade-up">Kindly reply by January 10th, 2027.</p>
+                <p class="body-text fade-up">Kindly confirm your presence and share your warm wishes.</p>
                 
                 <form class="rsvp-form fade-up" id="rsvp-form">
                     <label for="gname">Guest Name(s)</label>
-                    <input type="text" id="gname" required placeholder="Mr. & Mrs. Sharma">
+                    <input type="text" id="gname" required placeholder="Enter your name(s)">
                     
                     <label for="gcount">Number of Guests</label>
                     <input type="number" id="gcount" required min="1" max="10" placeholder="2">
@@ -661,7 +1167,7 @@
                     <label for="gmsg">Wishes for the couple</label>
                     <textarea id="gmsg" rows="3" placeholder="Can't wait to celebrate!"></textarea>
                     
-                    <button type="submit" class="action-btn" style="width: 100%;">Send RSVP</button>
+                    <button type="submit" class="action-btn" style="width: 100%; margin: 0;">Send RSVP</button>
                     <p id="rsvp-status" class="subtitle" style="margin-top: 15px; text-align: center; display: none;">Thank you! Redirecting to WhatsApp...</p>
                 </form>
             </div>
@@ -669,7 +1175,7 @@
 
         <!-- FOOTER -->
         <footer style="background-color: var(--text-dark); color: var(--bg-color); text-align: center; padding: 60px 20px;">
-            <h2 style="font-family: var(--font-script); font-size: 3rem; font-weight: 400; color: var(--gold-light); margin-bottom: 10px;">Aarav & Meera</h2>
+            <h2 style="font-family: var(--font-script); font-size: 3rem; font-weight: 400; color: var(--gold-light); margin-bottom: 10px;">Chetan &amp; Mansi</h2>
             <p style="font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 3px; opacity: 0.7; text-transform: uppercase;">Thank you for being part of our story</p>
         </footer>
 
@@ -694,19 +1200,24 @@
 
     // 3. Entrance Animation Logic
     knockBtn.addEventListener('click', () => {
-        if(isStarted) return;
+        if (isStarted) return;
         isStarted = true;
 
         // Hide button overlay
         entranceOverlay.classList.add('hidden');
         
         // Play Music
-        bgMusic.play().catch(e => console.log("Audio autoplay blocked by browser"));
         musicBtn.style.display = 'block';
+        bgMusic.play()
+            .then(() => { musicBtn.textContent = '⏸'; })
+            .catch(() => {
+                console.log("Audio autoplay blocked by browser");
+                musicBtn.textContent = '♪';
+            });
 
         // Ensure video is at start and play
         bgVideo.currentTime = 0;
-        bgVideo.play();
+        bgVideo.play().catch(() => console.log("Video autoplay blocked by browser"));
 
         // EXACTLY 7 SECONDS TIMING FOR SWAN VIDEO
         // (Swans touch beaks creating a heart at this mark)
@@ -735,11 +1246,21 @@
     // 4. Music Controls
     musicBtn.addEventListener('click', () => {
         if (bgMusic.paused) {
-            bgMusic.play();
-            musicBtn.textContent = '⏸';
+            bgMusic.play().then(() => { musicBtn.textContent = '⏸'; }).catch(() => {});
         } else {
             bgMusic.pause();
             musicBtn.textContent = '♪';
+        }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !bgMusic.paused) {
+            bgMusic.pause();
+            musicBtn.textContent = '♪';
+            bgMusic.dataset.wasPlaying = 'true';
+        } else if (!document.hidden && bgMusic.dataset.wasPlaying === 'true') {
+            bgMusic.dataset.wasPlaying = 'false';
+            bgMusic.play().then(() => { musicBtn.textContent = '⏸'; }).catch(() => {});
         }
     });
 
@@ -757,15 +1278,18 @@
         document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
     }
 
-    // 6. Countdown Logic
-    const targetDate = new Date("Jan 27, 2027 11:00:00").getTime();
-    setInterval(() => {
+    // 6. Countdown Logic (30 January 2027, 8:00 PM IST)
+    const targetDate = new Date("2027-01-30T20:00:00+05:30").getTime();
+    let cdInterval = null;
+
+    function updateCountdown() {
         const now = new Date().getTime();
         const distance = targetDate - now;
 
         if (distance < 0) {
             document.getElementById("cd-container").style.display = "none";
             document.getElementById("cd-msg").style.display = "block";
+            if (cdInterval) clearInterval(cdInterval);
             return;
         }
 
@@ -773,21 +1297,24 @@
         document.getElementById("cd-h").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         document.getElementById("cd-m").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         document.getElementById("cd-s").innerText = Math.floor((distance % (1000 * 60)) / 1000);
-    }, 1000);
+    }
+
+    updateCountdown();
+    cdInterval = setInterval(updateCountdown, 1000);
 
     // 7. RSVP WhatsApp Logic
     document.getElementById('rsvp-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('gname').value;
-        const count = document.getElementById('gcount').value;
-        const msg = document.getElementById('gmsg').value;
+        const name = document.getElementById('gname').value.trim();
+        const count = document.getElementById('gcount').value.trim();
+        const msg = document.getElementById('gmsg').value.trim() || "Looking forward to celebrating!";
         
-        const text = `RSVP for Wedding:%0A*Name:* ${name}%0A*Guests:* ${count}%0A*Wishes:* ${msg}`;
-        const phone = "1234567890"; // REPLACE WITH CLIENT PHONE NUMBER
+        const text = `RSVP for Chetan & Mansi's Wedding:\n*Name:* ${name}\n*Guests:* ${count}\n*Wishes:* ${msg}`;
+        const phone = "918054123427";
         
         document.getElementById('rsvp-status').style.display = 'block';
         setTimeout(() => {
-            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
             document.getElementById('rsvp-status').style.display = 'none';
             document.getElementById('rsvp-form').reset();
         }, 1500);
@@ -795,24 +1322,49 @@
 
     // 8. Add to Calendar Logic (.ics file)
     document.getElementById('add-cal-btn').addEventListener('click', () => {
-        const icsContent = `BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AaravAndMeera//EN
-BEGIN:VEVENT
-UID:wedding1@aaravmeera
-DTSTAMP:20270127T053000Z
-DTSTART:20270127T053000Z
-DTEND:20270127T183000Z
-SUMMARY:Aarav & Meera's Wedding
-LOCATION:The Heritage Lake Resort, Udaipur
-END:VEVENT
-END:VCALENDAR`;
+        const dtStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+        const icsLines = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//DearForever//ChetanMansiWedding//EN",
+            "BEGIN:VEVENT",
+            "UID:haldi-20270128@chetanmansi",
+            `DTSTAMP:${dtStamp}`,
+            "DTSTART;VALUE=DATE:20270128",
+            "DTEND;VALUE=DATE:20270129",
+            "SUMMARY:Haldi - Chetan Aneja & Mansi",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "UID:sangeet-20270129@chetanmansi",
+            `DTSTAMP:${dtStamp}`,
+            "DTSTART;VALUE=DATE:20270129",
+            "DTEND;VALUE=DATE:20270130",
+            "SUMMARY:Sangeet - Chetan Aneja & Mansi",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "UID:wedding-20270130@chetanmansi",
+            `DTSTAMP:${dtStamp}`,
+            "DTSTART:20270130T143000Z",
+            "DTEND:20270130T183000Z",
+            "SUMMARY:The Wedding of Chetan Aneja & Mansi",
+            "LOCATION:Collection O by OYO WHITE STONE RESIDENCY\\, Backside Inder Prasth Hotel\\, Sports Market\\, opposite J.J. Jonex Showroom\\, Basti Nau\\, Adarsh Nagar\\, Jalandhar\\, Punjab 144008\\, India",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "UID:reception-20270201@chetanmansi",
+            `DTSTAMP:${dtStamp}`,
+            "DTSTART;VALUE=DATE:20270201",
+            "DTEND;VALUE=DATE:20270202",
+            "SUMMARY:Reception - Chetan Aneja & Mansi",
+            "LOCATION:Grand Heritage Resort",
+            "END:VEVENT",
+            "END:VCALENDAR"
+        ].join("\r\n");
         
-        const blob = new Blob([icsContent], { type: 'text/calendar' });
+        const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Aarav_Meera_Wedding.ics';
+        a.download = 'Chetan_Mansi_Wedding.ics';
         a.click();
         window.URL.revokeObjectURL(url);
     });
@@ -820,7 +1372,7 @@ END:VCALENDAR`;
     // 9. Floating Particles (Subtle elegance)
     function createParticles() {
         const container = document.getElementById('main-website');
-        for(let i=0; i<15; i++) {
+        for (let i = 0; i < 15; i++) {
             let p = document.createElement('div');
             p.className = 'particle';
             p.style.left = Math.random() * 100 + 'vw';
@@ -834,4 +1386,3 @@ END:VCALENDAR`;
 </script>
 </body>
 </html>
-
